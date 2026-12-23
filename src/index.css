@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "Last Trunks";
+  src: url("/THELASTTRUNKS-Personal-Use-Only.ttf") format("truetype");
+}
+
+:root { color-scheme: dark; }
+body {
+  font-family: system-ui, sans-serif; margin: 0; color: #fff; min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("/background.jpg") center / cover fixed;
+}
+main { max-width: 440px; margin: auto; padding: 16px; text-align: center; }
+input, button {
+  display: block; width: 100%; box-sizing: border-box;
+  font-size: 1rem; padding: 12px; margin: 10px 0; border-radius: 8px;
+}
+input { background: #242424; color: #fff; border: 1.5px solid #e50914; }
+button { background: #e50914; color: #fff; border: none; font-weight: 600; cursor: pointer; transition: transform 0.15s; }
+button:hover { filter: brightness(1.15); transform: scale(1.04); }
+h2 ~ button { display: inline-block; width: 46%; margin: 4px 1%; }
+h2 + button { background: #333; }
+img { width: 100%; border-radius: 12px; animation: pop 0.4s ease-out; }
+.match { border: 2px solid #e50914; background: #1f1f1f; border-radius: 12px; margin: 12px 0; padding: 8px; }
+footer { margin-top: 24px; font-size: 0.75rem; opacity: 0.7; }
+
+h1 { font-family: "Last Trunks", system-ui, sans-serif; font-weight: normal; font-size: 3rem; margin-bottom: 4px; animation: glow 2s ease-in-out infinite alternate; }
+.tagline { opacity: 0.8; animation: rise 1s ease-out; }
+
+.ticker { overflow: hidden; white-space: nowrap; background: #e50914; padding: 12px 0; font-size: 1.3rem; font-weight: 700; letter-spacing: 2px; }
+.ticker div { display: inline-flex; animation: scroll 40s linear infinite; }
+.film { height: 32px; margin: 6px 0; opacity: 0.35;
+  background: repeating-linear-gradient(90deg, #fff 0 24px, transparent 24px 52px);
+  animation: roll 1s linear infinite; }
+
+.floaters { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.floaters span { position: absolute; bottom: -110px; font-size: 4.5rem; opacity: 0.5; animation: float 14s linear infinite; }
+.floaters span:nth-child(1) { left: 8%; }
+.floaters span:nth-child(2) { left: 22%; animation-delay: 5s; }
+.floaters span:nth-child(3) { left: 72%; animation-delay: 2s; }
+.floaters span:nth-child(4) { left: 86%; animation-delay: 8s; }
+.floaters span:nth-child(5) { left: 93%; animation-delay: 11s; }
+
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes roll { to { background-position: 52px 0; } }
+@keyframes glow { to { text-shadow: 0 0 18px #e50914; } }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes float { to { transform: translateY(-110vh) rotate(360deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.85); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+h1 {
+  font-size: clamp(3.5rem, 16vw, 6rem);
+  line-height: 1.1;
+  margin: 16px 0 8px;
+}
+h1 {
+  font-size: 9vw;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 20vw; }
+}
